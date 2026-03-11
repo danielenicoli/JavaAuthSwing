@@ -1,3 +1,5 @@
+import model.Utente;
+import service.FileManager;
 import ui.LoginFrame;
 
 import javax.swing.*;

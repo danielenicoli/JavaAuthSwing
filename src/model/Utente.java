@@ -28,4 +28,8 @@ public class Utente {
     public String getPassword() {
         return password;
     }
+
+    public String toCsv() {
+        return nome+";"+cognome+";"+email+";"+password;
+    }
 }

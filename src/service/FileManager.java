@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 public class FileManager {
     private final String SEPARATORE = ";";
+    private final String ARCHIVIO = "Utenti.csv";
 
     public ArrayList<Utente> getUtenti(String pathUtenti){
         ArrayList<Utente> utenti = new ArrayList<Utente>();
@@ -40,5 +41,44 @@ public class FileManager {
 
 
         return utenti;
+    }
+
+    private boolean checkUtente(String email) {
+        ArrayList<Utente> utentiEsistenti = getUtenti(ARCHIVIO);
+        for(Utente utente : utentiEsistenti){
+            if(utente.getEmail().equals(email))
+                return false;
+        }
+        return true;
+    }
+
+    public boolean addUtente(Utente utente){
+        File file = new File(ARCHIVIO);
+
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            }
+            catch (IOException e) {
+                System.out.println("Errore durante la creazione del file: " + file.getAbsolutePath());
+                return false;
+            }
+        }
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, true))) {
+                if(checkUtente(utente.getEmail())){
+                    writer.newLine();
+                    writer.write(utente.toCsv());
+                    return true;
+                }
+                else {
+                    return false;
+                }
+        }
+        catch (IOException e) {
+            System.out.println("Errore durante la scrittura del file: " + file.getAbsolutePath());
+            e.printStackTrace();
+        }
+        return false;
     }
 }

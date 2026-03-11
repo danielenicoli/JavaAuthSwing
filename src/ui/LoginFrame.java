@@ -18,7 +18,7 @@ public class LoginFrame extends JFrame {
         auth = new Auth();
 
         setTitle("Login");
-        setSize(400, 300);
+        setSize(1000, 1000);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Panel background
@@ -77,8 +77,16 @@ public class LoginFrame extends JFrame {
         resetButton.setBackground(new Color(66, 133, 244));
         resetButton.setForeground(Color.WHITE);
 
+        // Bottone registrazione
+        JButton registrazioneButton = new JButton("Registrazione");
+        registrazioneButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        registrazioneButton.setFocusPainted(false);
+        registrazioneButton.setBackground(new Color(66, 133, 244));
+        registrazioneButton.setForeground(Color.WHITE);
+
         card.add(loginButton);
         card.add(resetButton);
+        card.add(registrazioneButton);
 
         mainPanel.add(card, BorderLayout.CENTER);
         add(mainPanel);
@@ -86,6 +94,7 @@ public class LoginFrame extends JFrame {
         // Evento login
         loginButton.addActionListener(e -> login());
         resetButton.addActionListener(e -> reset());
+        registrazioneButton.addActionListener(e -> registrazione());
 
         // Permette di premere INVIO
         getRootPane().setDefaultButton(loginButton);
@@ -116,5 +125,10 @@ public class LoginFrame extends JFrame {
             passwordField.setText("");
             passwordField.requestFocus();
         }
+    }
+
+    private void registrazione() {
+        dispose();
+        new RegistrazioneFrame().setVisible(true);
     }
 }
